@@ -1,0 +1,23 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_db
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: "mySuperSecretKeyForJwtTokenGeneration1234567890"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

@@ -164,3 +164,21 @@ Use WebFlux for the API Gateway (where high-concurrency routing is critical), an
 
 Summary
 The API Gateway uses SecurityWebFilterChain because it runs on Netty (WebFlux), not Tomcat (Servlet). It's a completely different runtime environment optimized for high-speed traffic routing, which requires its own specific Spring Security configuration.
+
+How AuthZ service work!
+Imagine you send a POST request to create an order. Here is the millisecond-by-millisecond breakdown:
+The Request Arrives:
+Postman sends a request to http://localhost:8081/api/orders. The API Gateway routes it to the Order Service.
+The Bouncer Stops It (@PreAuthorize):
+Spring Security sees the @PreAuthorize("hasPermission('order:create')") annotation on your OrderController. It pauses the request.
+The PEP Takes Over (CustomPermissionEvaluator):
+Spring Security looks for a bean that knows how to handle hasPermission. It finds your CustomPermissionEvaluator (from the shared-security library).
+The HTTP Call is Made (AuthzClient):
+The CustomPermissionEvaluator calls authzClient.checkPermission("alice", "order:create").
+The AuthzClient uses RestClient to make an internal HTTP POST request to http://localhost:8085/api/authz/check.
+🎯 AuthzController is Called:
+That HTTP request travels over the network and hits the AuthZ Service. Spring routes it to your AuthzController.checkPermission() method.
+The Decision is Made:
+The AuthzController queries the database, returns {"allowed": true}, and the AuthzClient passes that true back to the CustomPermissionEvaluator.
+Business Logic Runs:
+Spring Security unpauses the request, and your OrderController.createOrder() method finally executes.

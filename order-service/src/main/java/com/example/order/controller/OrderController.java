@@ -17,7 +17,7 @@ public class OrderController {
     @Autowired
     private OrderService orderService;
 
-    @PreAuthorize("hasAuthority('order:create')")
+    @PreAuthorize("hasPermission(null,'order:create')")
     @PostMapping
     public ResponseEntity<Order> createOrder(@RequestBody Map<String, Object> request) {
         String productName = (String) request.get("productName");
@@ -27,6 +27,7 @@ public class OrderController {
         return ResponseEntity.ok(order);
     }
 
+    @PreAuthorize("hasPermission(null,'order:read')")
     @GetMapping("/getOrders")
     public ResponseEntity<List<Order>> getOrders() {
         List<Order> order = orderService.getOrder();

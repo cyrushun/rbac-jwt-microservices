@@ -32,7 +32,7 @@ public class JwtTokenService {
 
         return Jwts.builder()
             .setSubject(username)
-            .claim("permissions", permissions)
+            //.claim("permissions", permissions)
             .claim("roles", roles)
             .setIssuedAt(new Date())
             .setExpiration(new Date(System.currentTimeMillis() + expirationMs))

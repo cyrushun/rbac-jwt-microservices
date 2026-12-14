@@ -29,6 +29,16 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/auth_db
 
+  authz-service:
+    build: ./authz-service
+    ports:
+      - "8085:8085"
+    depends_on:
+      - postgres
+      - eureka-server
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/auth_db
+
   api-gateway:
     build: ./api-gateway
     ports:

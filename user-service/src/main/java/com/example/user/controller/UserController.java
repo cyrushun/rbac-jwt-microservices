@@ -17,12 +17,14 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @PreAuthorize("hasAuthority('user:read')")
+    //@PreAuthorize("hasAuthority('user:read')")
+    @PreAuthorize("hasPermission(null,'user:read')")
     @GetMapping("/{username}/profile")
     public ResponseEntity<UserProfile> getUserProfile(@PathVariable String username) {
         return ResponseEntity.ok(userService.getProfile(username));
     }
 
+    @PreAuthorize("hasPermission(null,'user:read')")
     @GetMapping("/debug-token")
     public Map<String, Object> debugToken() {
         var auth = SecurityContextHolder.getContext().getAuthentication();

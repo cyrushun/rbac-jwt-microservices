@@ -11,6 +11,10 @@ spring:
           uri: lb://auth-service
           predicates:
             - Path=/api/auth/**
+        - id: authz-service
+          uri: lb://authz-service
+          predicates:
+            - Path=/api/authz/**
         - id: user-service
           uri: lb://user-service
           predicates:

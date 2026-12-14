@@ -17,6 +17,7 @@
         <module>shared-security</module>
         <module>eureka-server</module>
         <module>auth-service</module>
+		<module>authz-service</module>
         <module>api-gateway</module>
         <module>user-service</module>
         <module>order-service</module>
